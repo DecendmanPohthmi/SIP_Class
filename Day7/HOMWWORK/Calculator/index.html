@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator using DOM</title>
+</head>
+<body>
+
+<script>
+
+document.body.style.margin = "0";
+document.body.style.display = "flex";
+document.body.style.justifyContent = "center";
+document.body.style.alignItems = "center";
+document.body.style.height = "100vh";
+document.body.style.background = "linear-gradient(135deg,#667eea,#764ba2)";
+document.body.style.fontFamily = "Arial";
+
+const calculator = document.createElement("div");
+
+calculator.style.width = "340px";
+calculator.style.padding = "20px";
+calculator.style.backgroundColor = "#1f2937";
+calculator.style.borderRadius = "20px";
+calculator.style.boxShadow = "0 10px 25px rgba(0,0,0,0.4)";
+
+document.body.appendChild(calculator);
+
+const display = document.createElement("input");
+
+display.type = "text";
+display.readOnly = true;
+
+display.style.width = "100%";
+display.style.height = "70px";
+display.style.marginBottom = "20px";
+display.style.fontSize = "30px";
+display.style.textAlign = "right";
+display.style.padding = "10px";
+display.style.border = "none";
+display.style.outline = "none";
+display.style.borderRadius = "12px";
+display.style.backgroundColor = "#374151";
+display.style.color = "white";
+display.style.boxSizing = "border-box";
+
+calculator.appendChild(display);
+
+const grid = document.createElement("div");
+
+grid.style.display = "grid";
+grid.style.gridTemplateColumns = "repeat(4,1fr)";
+grid.style.gap = "10px";
+
+calculator.appendChild(grid);
+
+const buttons = [
+    "C", "⌫", "%", "/",
+    "7", "8", "9", "*",
+    "4", "5", "6", "-",
+    "1", "2", "3", "+",
+    "0", ".", "="
+];
+
+buttons.forEach(text => {
+
+    const btn = document.createElement("button");
+
+    btn.innerText = text;
+
+    btn.style.height = "65px";
+    btn.style.fontSize = "22px";
+    btn.style.border = "none";
+    btn.style.borderRadius = "12px";
+    btn.style.cursor = "pointer";
+    btn.style.fontWeight = "bold";
+    btn.style.transition = "0.3s";
+
+    if (text === "=") {
+        btn.style.gridColumn = "3 / 5";
+        btn.style.backgroundColor = "#10b981";
+        btn.style.color = "white";
+    }
+
+    else if (text === "C") {
+        btn.style.backgroundColor = "#ef4444";
+        btn.style.color = "white";
+    }
+
+    else if (text === "⌫") {
+        btn.style.backgroundColor = "#8b5cf6";
+        btn.style.color = "white";
+    }
+
+    else if (["+", "-", "*", "/", "%"].includes(text)) {
+        btn.style.backgroundColor = "#f59e0b";
+        btn.style.color = "white";
+    }
+
+    else {
+        btn.style.backgroundColor = "#e5e7eb";
+    }
+
+    btn.onmouseover = function () {
+        btn.style.transform = "scale(1.05)";
+    };
+
+    btn.onmouseout = function () {
+        btn.style.transform = "scale(1)";
+    };
+
+    btn.onclick = function () {
+
+        if (text === "C") {
+            display.value = "";
+        }
+
+        else if (text === "⌫") {
+            display.value = display.value.slice(0, -1);
+        }
+
+        else if (text === "=") {
+
+            try {
+                display.value = eval(display.value);
+            }
+
+            catch {
+                display.value = "Error";
+            }
+
+        }
+
+        else {
+            display.value += text;
+        }
+
+    };
+
+    grid.appendChild(btn);
+
+});
+
+</script>
+
+</body>
+</html>
